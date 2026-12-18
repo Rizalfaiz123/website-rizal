@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>WEBSITE RIZAL</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>WELCOME TO MY WEBSITE</h1>
+        <P>Selamat Datang Di Website Saya</P>
+       
+        <img src="gojo.jpg" alt="Foto Gojo" width="300">
+        
+        <h2>NAMA SAYA RIZAL</h2>
+         <button onclick="hujanHati()">FOLLOW ME</button>
+         <button onclick="gantiLatar()">COLOR</button>
+             <div class="sosmed">
+        <a href="https://wa.me" target="_blank" class="link-wa">WhatsApp</a>
+        <a href="https://instagram.com" target="_blank" class="link-ig">Instagram</a>
+        <a href="https://shopee.co.id" target="_blank" class="link-shopee">Shopee</a>
+    </div>
+
+    <script>
+        const daftarWarna = ["yellow", "lightblue", "black", "lightgreen", "pink", "white", "#1e293b"];
+        let urutan = 0;
+
+        function gantiLatar() {
+            urutan = (urutan + 1) % daftarWarna.length;
+            document.body.style.backgroundColor = daftarWarna[urutan];
+        }
+                function hujanHati() {
+            for (let i = 0; i < 25; i++) {
+                const hati = document.createElement("div");
+                hati.innerText = "❤️";
+                hati.classList.add("hati-jatuh");
+
+                // Posisi kiri ke kanan acak (0% - 100% lebar layar)
+                hati.style.left = Math.random() * 100 + "vw";
+                // Kecepatan jatuh acak antara 2 sampai 4 detik
+                hati.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                // Ukuran hati acak
+                hati.style.fontSize = (Math.random() * 15 + 15) + "px";
+
+                document.body.appendChild(hati);
+
+                // Hapus elemen hati setelah selesai jatuh agar memori tidak penuh
+                setTimeout(() => {
+                    hati.remove();
+                }, 4000);
+            }
+        }
+
+    </script>
+    </body>
+</html>
